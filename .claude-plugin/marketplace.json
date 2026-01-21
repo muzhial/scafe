@@ -1,0 +1,17 @@
+{
+    "name": "scafe",
+    "owner": {
+        "name": "muzhial",
+        "email": "zhimu1226@gmail.com"
+    },
+    "metadata": {
+        "description": "my plugins",
+        "version": "0.1.0"
+    },
+    "plugins": [
+        {
+            "name": "scafe",
+            "description": "A collection of base Claude Code plugins"
+        }
+    ]
+}
