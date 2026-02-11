@@ -10,8 +10,9 @@
     },
     "plugins": [
         {
-            "name": "scafe",
-            "description": "A collection of base Claude Code plugins"
+            "name": "coding",
+            "description": "A coding plugin",
+            "source": "./coding"
         }
     ]
 }

@@ -2,12 +2,12 @@
 
 A collection of base Claude Code plugins.
 
-## Commands
-
-
 ## Installation
 
 ```bash
-/plugin marketplace add muzhial/dotfiles
-/plugin install mz-plugins@muzhial/dotfiles
+# Add this skill marketplace
+/plugin marketplace add muzhial/scafe
+
+# Install all skills at once
+/plugin install coding@scafe
 ```
