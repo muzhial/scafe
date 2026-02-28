@@ -21,6 +21,5 @@ Use Conventional Commits:
 Format: `type: short description`
 - Use lowercase for the description
 - Keep the first line under 72 characters
-- Include an issue ID when relevant, for example: `fix: resolve login bug OK-12345`
 
 Do not add AI attribution lines or co-author signatures unless explicitly requested.
