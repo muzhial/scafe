@@ -1,7 +1,6 @@
 ---
 name: git-commit
 description: Review repository changes, generate a Conventional Commit message, and create a git commit. Use when asked to commit, summarize diffs into a commit, or stage and commit changes.
-allowed-tools: Bash(git add *), Bash(git status *), Bash(git diff *), Bash(git commit *), Bash(git log *)
 ---
 
 ## Workflow
