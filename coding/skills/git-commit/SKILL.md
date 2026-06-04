@@ -5,7 +5,7 @@ description: Review repository changes, generate a Conventional Commit message, 
 
 ## Workflow
 1. Run `git status` and `git diff HEAD` to inspect all changes.
-2. If unstaged changes exist, run `git add -A` to stage everything.
+2. If there are unstaged changes, stage them with `git add` (prefer adding specific files over `git add -A` to avoid committing sensitive or unrelated files).
 3. Analyze the staged diff and choose the best Conventional Commit type.
 4. Write a concise commit title and run `git commit -m "<message>"`.
 
