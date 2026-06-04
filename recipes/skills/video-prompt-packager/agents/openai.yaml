@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Prompt Packager"
+  short_description: "Package shot-level video model prompts"
+  default_prompt: "Use $video-prompt-packager to create per-shot prompts for AI video generation."

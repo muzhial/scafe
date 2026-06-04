@@ -1,30 +1,27 @@
 ---
 name: git-commit
-description: Review repository changes, generate a Conventional Commit message, and create a git commit. Use when asked to commit, summarize diffs into a commit, or stage and commit changes.
+description: Review repository changes, generate a Conventional Commit message, and create a git commit. Use when asked to summarize current diffs into a commit message and commit the staged or unstaged changes.
 ---
 
 ## Workflow
-
 1. Run `git status` and `git diff HEAD` to inspect all changes.
-2. If there are unstaged changes, stage them with `git add` (prefer adding specific files over `git add -A` to avoid committing sensitive files).
+2. If unstaged changes exist, run `git add -A` to stage everything.
 3. Analyze the staged diff and choose the best Conventional Commit type.
-4. Write a concise commit message and run `git commit -m "<message>"`.
+4. Write a concise commit title and run `git commit -m "<message>"`.
 
 ## Commit Message Rules
+Use Conventional Commits:
+- `feat:` - New features
+- `fix:` - Bug fixes
+- `refactor:` - Code refactoring
+- `perf:` / `optimize:` - Performance improvements
+- `chore:` - Build, version, or non-code changes
+- `docs:` - Documentation only
 
-Use Conventional Commits format:
-
-- `feat:` — New features
-- `fix:` — Bug fixes
-- `refactor:` — Code refactoring
-- `perf:` — Performance improvements
-- `chore:` — Build, version, or non-code changes
-- `docs:` — Documentation only
-
-**Format**: `type: short description`
-
+Format: `type: short description`
 - Use lowercase for the description
-- Keep the first line under 72 characters
-- Add a body separated by a blank line only when the change needs explanation
+- Keep the first line under 73 characters
 
-Do not add AI attribution lines (`Generated with Claude Code`) or co-author signatures (`Co-Authored-By`) unless explicitly requested.
+<CRITICAL>
+Do NOT add AI attribution lines or co-author signatures unless explicitly requested.
+</CRITICAL>

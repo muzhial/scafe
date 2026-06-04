@@ -1,0 +1,4 @@
+interface:
+  display_name: "Continuity QC"
+  short_description: "Check shot and prompt continuity risks"
+  default_prompt: "Use $continuity-qc to review this shot plan or prompt package for continuity risks."

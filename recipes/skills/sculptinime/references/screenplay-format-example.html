@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Screenplay Format Reference</title>
+  <style>
+    :root {
+      --page-width: 8.5in;
+      --page-height: 11in;
+      --page-bg: #fff;
+      --desk-bg: #efefec;
+      --ink: #111;
+      --note: #555;
+
+      /*
+        Layout modeled after a conventional spec screenplay page and the first
+        page rhythm of The Social Network screenplay PDF:
+        - 12pt Courier
+        - no page number on page 1
+        - action/slugs flush to left screenplay column
+        - character cues centered above a narrower dialogue column
+      */
+      --top: 1.05in;
+      --left: 1.08in;
+      --right: 0.92in;
+      --line: 12pt;
+      --gap: 12pt;
+
+      --action-width: calc(var(--page-width) - var(--left) - var(--right));
+      --dialogue-left: 2.35in;
+      --dialogue-width: 3.55in;
+      --character-left: 3.35in;
+      --character-width: 1.65in;
+      --parenthetical-left: 2.85in;
+      --parenthetical-width: 2.45in;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 28px 16px;
+      background: var(--desk-bg);
+      color: var(--ink);
+      font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    .note {
+      width: min(var(--page-width), 100%);
+      margin: 0 auto 18px;
+      color: var(--note);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .page {
+      position: relative;
+      width: var(--page-width);
+      min-height: var(--page-height);
+      margin: 0 auto 28px;
+      padding-top: var(--top);
+      background: var(--page-bg);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.14);
+      overflow: hidden;
+      font-family: "Courier Prime", "Courier New", "Noto Sans Mono CJK SC", "PingFang SC", monospace;
+      font-size: 12pt;
+      line-height: 1;
+      letter-spacing: 0;
+      word-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .screenplay p {
+      margin-top: 0;
+      white-space: pre-wrap;
+    }
+
+    .title-page {
+      padding: 0;
+      font-family: "Courier Prime", "Courier New", "Noto Sans Mono CJK SC", "PingFang SC", monospace;
+    }
+
+    .title-block {
+      position: absolute;
+      top: 3.35in;
+      left: 1.5in;
+      width: 5.5in;
+      text-align: center;
+    }
+
+    .title-block p,
+    .cover-footer p {
+      margin: 0;
+      white-space: pre-wrap;
+    }
+
+    .title-block .script-title {
+      margin-bottom: 0.24in;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .title-block .script-credit {
+      margin-bottom: 0.24in;
+    }
+
+    .cover-footer {
+      position: absolute;
+      bottom: 1in;
+      left: var(--left);
+      right: var(--right);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 0.25in;
+    }
+
+    .cover-footer-right {
+      text-align: right;
+    }
+
+    .action,
+    .scene-heading,
+    .shot {
+      width: var(--action-width);
+      margin-left: var(--left);
+      margin-right: var(--right);
+      margin-bottom: var(--gap);
+    }
+
+    .scene-heading,
+    .shot,
+    .transition,
+    .character {
+      text-transform: uppercase;
+    }
+
+    .scene-heading,
+    .shot {
+      font-weight: 700;
+    }
+
+    .character {
+      width: var(--character-width);
+      margin-left: var(--character-left);
+      margin-bottom: 0;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .parenthetical {
+      width: var(--parenthetical-width);
+      margin-left: var(--parenthetical-left);
+      margin-bottom: 0;
+      text-align: left;
+    }
+
+    .dialogue {
+      width: var(--dialogue-width);
+      margin-left: var(--dialogue-left);
+      margin-bottom: var(--gap);
+    }
+
+    .transition {
+      width: var(--action-width);
+      margin-left: var(--left);
+      margin-right: var(--right);
+      margin-bottom: var(--gap);
+      text-align: left;
+      font-weight: 700;
+    }
+
+    .continued {
+      width: var(--action-width);
+      margin-left: var(--left);
+      margin-right: var(--right);
+      margin-top: 18pt;
+      text-align: right;
+    }
+
+    .format-guide {
+      width: min(var(--page-width), 100%);
+      margin: 0 auto;
+      padding: 22px 24px;
+      background: #fff;
+      border: 1px solid #ddd;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .format-guide h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .format-guide ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .format-guide li {
+      margin: 6px 0;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        padding: 0;
+        background: #fff;
+      }
+
+      .note,
+      .format-guide {
+        padding: 16px;
+      }
+
+      .page {
+        transform: scale(calc((100vw - 24px) / 8.5in));
+        transform-origin: top left;
+        margin-left: 12px;
+        margin-bottom: calc((11in * ((100vw - 24px) / 8.5in)) - 11in + 28px);
+      }
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        background: #fff;
+      }
+
+      .note,
+      .format-guide {
+        display: none;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+        page-break-after: always;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- <div class="note">
+    单页电影剧本排版参考。此 HTML 复刻的是版式关系,不是复刻原剧本文字:黑场开头、V.O. 对白、FADE IN、场景标题、动作段落和对白缩进。
+  </div> -->
+
+  <section class="page title-page" aria-label="剧本封面页">
+    <div class="title-block">
+      <p class="script-title">《林黛玉进贾府》</p>
+      <p class="script-credit">改编自</p>
+      <p>曹雪芹《红楼梦》</p>
+      <p class="script-credit">剧本格式参考稿</p>
+    </div>
+
+    <div class="cover-footer">
+      <div>
+        <p>联系：</p>
+        <p>name@example.com</p>
+      </div>
+      <div class="cover-footer-right">
+        <p>第一稿</p>
+        <p>2026-05-23</p>
+      </div>
+    </div>
+  </section>
+
+  <main class="page screenplay">
+    <p class="action">FROM THE BLACK WE HEAR--</p>
+
+    <p class="character">陈舟 (V.O.)</p>
+    <p class="dialogue">你知道一座城市每晚会有多少通
+匿名电话吗？其中绝大多数都是
+打错的、喝醉的，或者无聊的人
+想找个人说话。</p>
+
+    <p class="character">女人声音 (V.O.)</p>
+    <p class="dialogue">那你为什么接了这一通？</p>
+
+    <p class="character">陈舟 (V.O.)</p>
+    <p class="dialogue">因为电话响起的时候，我正在看
+我哥哥死前留下的最后一张照片。</p>
+
+    <p class="transition">FADE IN:</p>
+
+    <p class="scene-heading">INT. 老旧公寓 - 客厅 - 夜</p>
+
+    <p class="action">暴雨拍打窗户。狭窄的客厅只亮着一盏台灯。陈舟，三十岁，穿着皱巴巴的衬衫，坐在堆满案卷的茶几前。他盯着一张泛黄的合照，指尖停在照片背面的日期上。</p>
+
+    <p class="action">墙上的挂钟指向凌晨两点。手机突然震动。屏幕上没有来电号码，只有一行字：别去码头。</p>
+
+    <p class="action">陈舟没有立刻接。他看着那行字，像看着一扇自己不该打开的门。</p>
+
+    <p class="character">陈舟</p>
+    <p class="dialogue">你到底是谁？</p>
+
+    <p class="character">女人声音</p>
+    <p class="parenthetical">（电话中）</p>
+    <p class="dialogue">如果你还想知道你哥哥怎么死的，
+十分钟后，一个人来。</p>
+
+    <p class="action">通话中断。窗外一道闪电照亮房间，照片上的另一个男人面孔一闪而过。</p>
+
+    <p class="transition">CUT TO:</p>
+
+    <p class="scene-heading">EXT. 城南码头 - 雨夜</p>
+
+    <p class="action">废弃码头被雨水冲得发亮。远处的货柜像一排沉默的黑墙。陈舟撑着伞走进画面，脚步声被雨声吞没。</p>
+
+    <p class="shot">CLOSE ON - 陈舟的手</p>
+
+    <p class="action">他握着那张合照。雨水沿着照片边缘滑落，背面的日期慢慢晕开。</p>
+
+    <p class="character">陈舟</p>
+    <p class="parenthetical">（自言自语）</p>
+    <p class="dialogue">哥，如果这是陷阱，你最好保佑
+我还能活着骂你。</p>
+
+    <p class="continued">(CONTINUED)</p>
+  </main>
+
+  <!-- <section class="format-guide">
+    <h2>版式参数</h2>
+    <ul>
+      <li><strong>Page</strong>: 8.5 x 11 inch, 12pt Courier。</li>
+      <li><strong>Action / Scene Heading</strong>: 从页面左侧约 1.08 inch 开始,宽约 6.5 inch。</li>
+      <li><strong>Character</strong>: 从页面左侧约 3.35 inch 开始,窄栏居中显示。</li>
+      <li><strong>Dialogue</strong>: 从页面左侧约 2.35 inch 开始,宽约 3.55 inch。</li>
+      <li><strong>Parenthetical</strong>: 从页面左侧约 2.85 inch 开始,位于角色名和对白之间。</li>
+      <li><strong>First page</strong>: 不显示页码,从 `FROM THE BLACK WE HEAR--` 进入。</li>
+    </ul>
+  </section> -->
+</body>
+</html>

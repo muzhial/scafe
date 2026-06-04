@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sculptinime"
+  short_description: "Orchestrate script-to-video generation workflows"
+  default_prompt: "Use $sculptinime to turn this screenplay into a shot-level AI video generation package."

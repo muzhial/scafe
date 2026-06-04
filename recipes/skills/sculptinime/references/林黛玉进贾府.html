@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>林黛玉进贾府 - 剧本</title>
+  <style>
+    :root {
+      --page-width: 8.5in;
+      --page-height: 11in;
+      --page-bg: #fff;
+      --desk-bg: #efefec;
+      --ink: #111;
+      --note: #555;
+
+      --top: 1.05in;
+      --left: 1.08in;
+      --right: 0.92in;
+      --line: 12pt;
+      --gap: 12pt;
+
+      --action-width: calc(var(--page-width) - var(--left) - var(--right));
+      --dialogue-left: 2.35in;
+      --dialogue-width: 3.55in;
+      --character-left: 3.35in;
+      --character-width: 1.65in;
+      --parenthetical-left: 2.85in;
+      --parenthetical-width: 2.45in;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 28px 16px;
+      background: var(--desk-bg);
+      color: var(--ink);
+      font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    .page {
+      position: relative;
+      width: var(--page-width);
+      min-height: var(--page-height);
+      margin: 0 auto 28px;
+      padding-top: var(--top);
+      background: var(--page-bg);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.14);
+      overflow: hidden;
+      font-family: "Courier Prime", "Courier New", "Noto Sans Mono CJK SC", "PingFang SC", monospace;
+      font-size: 12pt;
+      line-height: 1;
+      letter-spacing: 0;
+      word-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .screenplay p {
+      margin-top: 0;
+      white-space: pre-wrap;
+    }
+
+    .title-page {
+      padding: 0;
+    }
+
+    .title-block {
+      position: absolute;
+      top: 3.35in;
+      left: 1.5in;
+      width: 5.5in;
+      text-align: center;
+    }
+
+    .title-block p,
+    .cover-footer p {
+      margin: 0;
+      white-space: pre-wrap;
+    }
+
+    .title-block .script-title {
+      margin-bottom: 0.24in;
+      font-weight: 700;
+    }
+
+    .title-block .script-credit {
+      margin-bottom: 0.24in;
+    }
+
+    .cover-footer {
+      position: absolute;
+      bottom: 1in;
+      left: var(--left);
+      right: var(--right);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 0.25in;
+    }
+
+    .cover-footer-right {
+      text-align: right;
+    }
+
+    .page-number {
+      position: absolute;
+      top: 0.5in;
+      right: 0.75in;
+    }
+
+    .action,
+    .scene-heading,
+    .shot {
+      width: var(--action-width);
+      margin-left: var(--left);
+      margin-right: var(--right);
+      margin-bottom: var(--gap);
+    }
+
+    .scene-heading,
+    .shot,
+    .transition,
+    .character {
+      text-transform: uppercase;
+    }
+
+    .scene-heading,
+    .shot {
+      font-weight: 700;
+    }
+
+    .character {
+      width: var(--character-width);
+      margin-left: var(--character-left);
+      margin-bottom: 0;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .parenthetical {
+      width: var(--parenthetical-width);
+      margin-left: var(--parenthetical-left);
+      margin-bottom: 0;
+      text-align: left;
+    }
+
+    .dialogue {
+      width: var(--dialogue-width);
+      margin-left: var(--dialogue-left);
+      margin-bottom: var(--gap);
+    }
+
+    .transition {
+      width: var(--action-width);
+      margin-left: var(--left);
+      margin-right: var(--right);
+      margin-bottom: var(--gap);
+      text-align: left;
+      font-weight: 700;
+    }
+
+    .continued {
+      width: var(--action-width);
+      margin-left: var(--left);
+      margin-right: var(--right);
+      margin-top: 18pt;
+      text-align: right;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        padding: 0;
+        background: #fff;
+      }
+
+      .page {
+        transform: scale(calc((100vw - 24px) / 8.5in));
+        transform-origin: top left;
+        margin-left: 12px;
+        margin-bottom: calc((11in * ((100vw - 24px) / 8.5in)) - 11in + 28px);
+      }
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        background: #fff;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+        page-break-after: always;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="page title-page" aria-label="剧本封面页">
+    <div class="title-block">
+      <p class="script-title">《林黛玉进贾府》</p>
+      <p class="script-credit">改编自</p>
+      <p>曹雪芹《红楼梦》</p>
+      <p class="script-credit">电影剧本改编稿</p>
+    </div>
+
+    <div class="cover-footer">
+      <div>
+        <p>改编：</p>
+        <p>Scafe Sculptinime</p>
+      </div>
+      <div class="cover-footer-right">
+        <p>第一稿</p>
+        <p>2026-05-23</p>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="page screenplay">
+      <p class="transition">FADE IN:</p>
+
+      <p class="scene-heading">EXT. 京城河埠 - 清晨</p>
+
+      <p class="action">薄雾压着河面。一只客船靠岸。仆妇们候在岸边，轿子和装行李的车已经排开。</p>
+
+      <p class="action">林黛玉，十三四岁，素衣，病弱，扶着王嬷嬷的手下船。雪雁抱着小包袱跟在后面。</p>
+
+      <p class="character">王嬷嬷</p>
+      <p class="dialogue">姑娘慢些。荣国府的人都在这里候着。</p>
+
+      <p class="action">黛玉抬眼，只看一眼那些衣帽齐整的仆妇，便垂下目光。</p>
+
+      <p class="character">黛玉 (V.O.)</p>
+      <p class="dialogue">母亲说，外祖母家与别家不同。
+我如今到了这里，须步步留心，
+不可多说一句话，多行一步路。</p>
+
+      <p class="scene-heading">INT. 轿内 - 行进中 - 白日</p>
+
+      <p class="action">轿帘轻晃。黛玉从纱窗缝里看出去：街市喧盛，车马交错，朱门高墙一重接一重掠过。</p>
+
+      <p class="shot">黛玉的视线</p>
+
+      <p class="action">街北蹲着两个大石狮子。三间兽头大门紧闭，门匾上写着：敕造宁国府。</p>
+
+      <p class="action">轿子继续往西。又一座同样轩昂的大门出现。西角门打开。</p>
+
+      <p class="scene-heading">EXT. 荣国府西角门 - 白日</p>
+
+      <p class="action">轿夫抬着轿子进入角门。门内又换上几个十七八岁、衣帽周全的小厮。</p>
+
+      <p class="continued">(CONTINUED)</p>
+    </section>
+
+    <section class="page screenplay">
+      <p class="page-number">2.</p>
+
+      <p class="scene-heading">INT. 荣国府垂花门 - CONTINUOUS</p>
+
+      <p class="action">轿子落下。众婆子打起轿帘，扶黛玉下轿。</p>
+
+      <p class="action">两边抄手游廊静静延展。穿堂中央立着紫檀架子大理石插屏。转过插屏，是小厅，是雕梁画栋的正房大院。</p>
+
+      <p class="action">台阶上几个穿红着绿的丫头立刻迎上来。</p>
+
+      <p class="character">丫头甲</p>
+      <p class="dialogue">刚才老太太还念呢，可巧就来了。</p>
+
+      <p class="character">丫头乙 (O.S.)</p>
+      <p class="dialogue">林姑娘到了。</p>
+
+      <p class="scene-heading">INT. 贾母正房 - CONTINUOUS</p>
+
+      <p class="action">帘笼掀起。黛玉进房。</p>
+
+      <p class="action">一位鬓发如银的老夫人由两人搀着迎上来。黛玉刚要拜，贾母已经一把将她搂进怀里。</p>
+
+      <p class="character">贾母</p>
+      <p class="dialogue">我的心肝儿肉！</p>
+
+      <p class="action">贾母大哭。满屋侍立的人都掩面落泪。黛玉伏在贾母怀里，也哭得不能成声。</p>
+
+      <p class="action">众人慢慢劝住。黛玉起身，向贾母行礼。</p>
+
+      <p class="character">贾母</p>
+      <p class="dialogue">来，见过你大舅母，二舅母。
+这是你先珠大哥的媳妇，
+珠大嫂子。</p>
+
+      <p class="action">黛玉一一拜见邢夫人、王夫人、李纨。她每次开口都很轻，每一步都收着。</p>
+
+      <p class="character">贾母 (CONT'D)</p>
+      <p class="dialogue">请姑娘们来。今日远客才来，
+可以不必上学去了。</p>
+
+      <p class="continued">(CONTINUED)</p>
+    </section>
+
+    <section class="page screenplay">
+      <p class="page-number">3.</p>
+
+      <p class="scene-heading">INT. 贾母正房 - 片刻后</p>
+
+      <p class="action">三个小姐由奶嬷嬷和丫鬟簇拥进来。迎春温和，探春明亮，惜春年幼。三人衣饰相近。</p>
+
+      <p class="action">黛玉起身见礼。姐妹们互相厮认，坐下。丫鬟斟茶。</p>
+
+      <p class="character">贾母</p>
+      <p class="dialogue">我这些儿女，所疼者独有你母亲。
+如今她一去，我连面也不能一见。
+今见了你，我怎不伤心？</p>
+
+      <p class="action">贾母又把黛玉搂住。众人忙上前宽慰。黛玉用帕子按住眼角，轻轻喘息。</p>
+
+      <p class="character">王夫人</p>
+      <p class="dialogue">姑娘身上常服什么药？
+如何不急着疗治？</p>
+
+      <p class="character">黛玉</p>
+      <p class="dialogue">我自来如此。从会吃饮食时便吃药，
+到今日也未断。请了多少名医，
+都不见效。</p>
+
+      <p class="character">黛玉 (CONT'D)</p>
+      <p class="parenthetical">（停一下）</p>
+      <p class="dialogue">如今还是吃人参养荣丸。</p>
+
+      <p class="character">贾母</p>
+      <p class="dialogue">正好，我这里正配丸药呢。
+叫他们多配一料就是了。</p>
+
+      <p class="action">后院忽然传来一串明亮的笑声。笑声未到，人已先声夺人。</p>
+
+      <p class="character">王熙凤 (O.S.)</p>
+      <p class="dialogue">我来迟了，不曾迎接远客！</p>
+
+      <p class="action">黛玉抬眼。满屋人都敛声屏气，只有这笑声破门而入。</p>
+
+      <p class="continued">(CONTINUED)</p>
+    </section>
+
+    <section class="page screenplay">
+      <p class="page-number">4.</p>
+
+      <p class="scene-heading">INT. 贾母正房 - CONTINUOUS</p>
+
+      <p class="action">一群媳妇丫鬟拥着王熙凤进来。她彩绣辉煌，珠光满头，丹唇未启，笑意已到。</p>
+
+      <p class="action">黛玉起身相迎。</p>
+
+      <p class="character">贾母</p>
+      <p class="dialogue">你不认得她。她是我们这里有名的
+一个泼皮破落户儿，南省俗谓作
+辣子，你只叫她凤辣子就是了。</p>
+
+      <p class="character">探春</p>
+      <p class="dialogue">这是琏嫂子。</p>
+
+      <p class="action">黛玉含笑行礼。</p>
+
+      <p class="character">王熙凤</p>
+      <p class="dialogue">天下真有这样标致的人物，
+我今儿才算见了！况且这通身气派，
+竟不像老祖宗的外孙女儿，
+倒像嫡亲的孙女。</p>
+
+      <p class="action">王熙凤握着黛玉的手，上下细看。忽然用帕子拭泪。</p>
+
+      <p class="character">王熙凤 (CONT'D)</p>
+      <p class="dialogue">只可怜我这妹妹这样命苦，
+怎么姑妈偏就去世了！</p>
+
+      <p class="character">贾母</p>
+      <p class="dialogue">我才好了，你倒来招我。
+你妹妹远路才来，身子又弱，
+快再休提前话。</p>
+
+      <p class="action">王熙凤立刻收泪，换上笑脸。</p>
+
+      <p class="character">王熙凤</p>
+      <p class="dialogue">正是呢！我一见了妹妹，
+一心都在她身上，竟忘了老祖宗。
+该打，该打！</p>
+
+      <p class="character">王熙凤 (CONT'D)</p>
+      <p class="parenthetical">（转向黛玉）</p>
+      <p class="dialogue">妹妹几岁了？可也上过学？
+现吃什么药？在这里不要想家，
+想要什么，只管告诉我。</p>
+
+      <p class="continued">(CONTINUED)</p>
+    </section>
+
+    <section class="page screenplay">
+      <p class="page-number">5.</p>
+
+      <p class="scene-heading">INT. 贾母正房 - 稍后</p>
+
+      <p class="action">茶果摆上。王熙凤亲自捧茶捧果，又转身吩咐婆子。</p>
+
+      <p class="character">王熙凤</p>
+      <p class="dialogue">林姑娘的行李东西可搬进来了？
+带了几个人来？赶早打扫两间下房，
+让她们去歇歇。</p>
+
+      <p class="character">王夫人</p>
+      <p class="dialogue">月钱放过了不曾？</p>
+
+      <p class="character">王熙凤</p>
+      <p class="dialogue">月钱已放完了。才刚带着人到后楼上
+找缎子，并没见昨日太太说的那样，
+想是太太记错了？</p>
+
+      <p class="character">王夫人</p>
+      <p class="dialogue">有没有，什么要紧。该随手拿两个来
+给你这妹妹裁衣裳，晚上想着再拿，
+可别忘了。</p>
+
+      <p class="character">王熙凤</p>
+      <p class="dialogue">这倒是我先料着了。知道妹妹不过
+这两日到，我已预备下了。</p>
+
+      <p class="action">王夫人一笑，点头不语。黛玉坐在一旁，看见话语在众人之间轻巧来回，也看见每个丫鬟都站在该站的位置。</p>
+
+      <p class="transition">CUT TO:</p>
+
+      <p class="scene-heading">EXT. 荣国府穿堂 - 白日</p>
+
+      <p class="action">邢夫人携黛玉出来。小厮拉来一辆翠幄青绸车。车帘落下。</p>
+
+      <p class="scene-heading">INT./EXT. 青绸车 - 行进中 - 白日</p>
+
+      <p class="action">车从荣府正门外经过，进入另一重黑油大门。黛玉隔帘看见院宇小巧，树木山石随处可见。</p>
+
+      <p class="continued">(CONTINUED)</p>
+    </section>
+
+    <section class="page screenplay">
+      <p class="page-number">6.</p>
+
+      <p class="scene-heading">INT. 贾赦院正室 - 白日</p>
+
+      <p class="action">盛装姬妾与丫鬟迎着。邢夫人让黛玉坐下，命人去请贾赦。</p>
+
+      <p class="action">片刻后，一个婆子回到门边。</p>
+
+      <p class="character">婆子</p>
+      <p class="dialogue">老爷说，连日身上不好，
+见了姑娘彼此倒伤心，暂且不忍相见。
+劝姑娘不要伤心想家，
+跟着老太太和舅母，即同家里一样。</p>
+
+      <p class="action">黛玉站起来，低头听完。</p>
+
+      <p class="character">黛玉</p>
+      <p class="dialogue">是。请大舅舅保重。</p>
+
+      <p class="action">稍坐一刻，黛玉起身告辞。</p>
+
+      <p class="character">邢夫人</p>
+      <p class="dialogue">吃过晚饭再去。</p>
+
+      <p class="character">黛玉</p>
+      <p class="dialogue">舅母爱惜赐饭，原不应辞。
+只是还要过去拜见二舅舅，
+恐领了赐去不恭，异日再领，
+未为不可。望舅母容谅。</p>
+
+      <p class="character">邢夫人</p>
+      <p class="dialogue">这倒是了。</p>
+
+      <p class="transition">CUT TO:</p>
+
+      <p class="scene-heading">INT. 荣禧堂 - 白日</p>
+
+      <p class="action">黛玉随老嬷嬷进入正堂。迎面赤金九龙青地大匾，上书：荣禧堂。</p>
+
+      <p class="shot">INSERT - 堂上对联</p>
+
+      <p class="action">座上珠玑昭日月，堂前黼黻焕烟霞。</p>
+
+      <p class="continued">(CONTINUED)</p>
+    </section>
+
+    <section class="page screenplay">
+      <p class="page-number">7.</p>
+
+      <p class="scene-heading">INT. 王夫人东房 - 白日</p>
+
+      <p class="action">东房陈设半旧而贵重。临窗大炕铺着猩红洋罽。丫鬟捧茶。</p>
+
+      <p class="action">嬷嬷让黛玉上炕。黛玉看一眼位次，只在东边椅子上坐下。</p>
+
+      <p class="action">一个穿红绫袄青缎背心的丫鬟走来。</p>
+
+      <p class="character">丫鬟</p>
+      <p class="dialogue">太太说，请林姑娘到那边坐罢。</p>
+
+      <p class="scene-heading">INT. 王夫人小正房 - CONTINUOUS</p>
+
+      <p class="action">王夫人坐在西边下首。她见黛玉进来，往东让。黛玉看见炕上方位，仍先向椅上坐。</p>
+
+      <p class="action">王夫人再三携她上炕，黛玉才挨着王夫人坐下。</p>
+
+      <p class="character">王夫人</p>
+      <p class="dialogue">你舅舅今日斋戒去了，再见罢。
+只是有一句话嘱咐你。</p>
+
+      <p class="character">王夫人 (CONT'D)</p>
+      <p class="parenthetical">（压低声音）</p>
+      <p class="dialogue">你三个姊妹倒都极好。
+但我不放心的最是一件：
+家里有一个混世魔王，今日庙里还愿，
+尚未回来。晚间你看见便知。
+你只以后不要睬他。</p>
+
+      <p class="character">黛玉</p>
+      <p class="dialogue">舅母说的，可是衔玉所生的
+这位哥哥？在家时听母亲说过，
+小名就唤宝玉。</p>
+
+      <p class="continued">(CONTINUED)</p>
+    </section>
+
+    <section class="page screenplay">
+      <p class="page-number">8.</p>
+
+      <p class="scene-heading">INT. 王夫人小正房 - CONTINUOUS</p>
+
+      <p class="character">王夫人</p>
+      <p class="dialogue">你不知道原故。他自幼因老太太疼爱，
+原系同姊妹们一处娇养惯了。
+他嘴里一时甜言蜜语，一时有天无日，
+一时又疯疯傻傻，只休信他。</p>
+
+      <p class="action">黛玉垂手答应。</p>
+
+      <p class="character">丫鬟 (O.S.)</p>
+      <p class="dialogue">老太太那里传晚饭了。</p>
+
+      <p class="scene-heading">INT. 贾母后院 - 傍晚</p>
+
+      <p class="action">王夫人携黛玉穿过夹道，指给她看一所小院。</p>
+
+      <p class="character">王夫人</p>
+      <p class="dialogue">这是你凤姐姐的屋子。
+回来少什么东西，只管和她说。</p>
+
+      <p class="scene-heading">INT. 贾母正房 - 傍晚</p>
+
+      <p class="action">饭桌安设。贾母正面独坐。李纨捧饭，王熙凤安箸，王夫人进羹。</p>
+
+      <p class="action">王熙凤拉黛玉在左边第一张椅上坐。黛玉连连推让。</p>
+
+      <p class="character">贾母</p>
+      <p class="dialogue">你舅母你嫂子们不在这里吃饭。
+你是客，原应如此坐的。</p>
+
+      <p class="action">黛玉这才告座。迎春、探春、惜春依次上来。旁边丫鬟执着拂尘、漱盂、巾帕。</p>
+
+      <p class="action">饭毕，小茶盘送上。黛玉看众人如何接茶、漱口、盥手，便一一照样做。</p>
+
+      <p class="continued">(CONTINUED)</p>
+    </section>
+
+    <section class="page screenplay">
+      <p class="page-number">9.</p>
+
+      <p class="scene-heading">INT. 贾母正房 - 夜</p>
+
+      <p class="action">王夫人、王熙凤、李纨告退。房里只剩贾母、黛玉和姊妹们。</p>
+
+      <p class="character">贾母</p>
+      <p class="dialogue">黛玉，你念何书？</p>
+
+      <p class="character">黛玉</p>
+      <p class="dialogue">只刚念了《四书》。</p>
+
+      <p class="character">黛玉 (CONT'D)</p>
+      <p class="dialogue">姊妹们读何书？</p>
+
+      <p class="character">贾母</p>
+      <p class="dialogue">读的是什么书，不过是认得两个字，
+不是睁眼的瞎子罢了！</p>
+
+      <p class="action">外面一阵脚步响。</p>
+
+      <p class="character">丫鬟 (O.S.)</p>
+      <p class="dialogue">宝玉来了！</p>
+
+      <p class="action">丫鬟话未落，一个年轻公子已经进门。束发嵌宝紫金冠，金抹额，箭袖，项上金螭璎珞，又系着一块美玉。</p>
+
+      <p class="action">黛玉看见他，手指轻轻攥住帕子。</p>
+
+      <p class="character">黛玉 (V.O.)</p>
+      <p class="dialogue">好生奇怪。倒像在哪里见过一般。</p>
+
+      <p class="action">宝玉向贾母请安。</p>
+
+      <p class="character">贾母</p>
+      <p class="dialogue">去见你娘来。</p>
+
+      <p class="action">宝玉转身出去。片刻后，他换了家常衣裳回来。短发结辫，银红撒花大袄，仍带着项圈、美玉、寄名锁。</p>
+
+      <p class="continued">(CONTINUED)</p>
+    </section>
+
+    <section class="page screenplay">
+      <p class="page-number">10.</p>
+
+      <p class="scene-heading">INT. 贾母正房 - 夜</p>
+
+      <p class="character">贾母</p>
+      <p class="dialogue">外客未见，就脱了衣裳，
+还不去见你妹妹！</p>
+
+      <p class="action">宝玉早已看见黛玉。他上前作揖。黛玉还礼。二人归坐，却都忍不住细看对方。</p>
+
+      <p class="character">宝玉</p>
+      <p class="dialogue">这个妹妹我曾见过的。</p>
+
+      <p class="character">贾母</p>
+      <p class="dialogue">可又是胡说，你又何曾见过她？</p>
+
+      <p class="character">宝玉</p>
+      <p class="dialogue">虽然未曾见过她，然我看着面善，
+心里就算是旧相识，
+今日只作远别重逢，也未为不可。</p>
+
+      <p class="character">贾母</p>
+      <p class="dialogue">更好，更好，若如此更相和睦了。</p>
+
+      <p class="action">宝玉走近黛玉身边坐下，又细细打量。</p>
+
+      <p class="character">宝玉</p>
+      <p class="dialogue">妹妹可曾读书？</p>
+
+      <p class="character">黛玉</p>
+      <p class="dialogue">不曾读，只上了一年学，
+些须认得几个字。</p>
+
+      <p class="character">宝玉</p>
+      <p class="dialogue">妹妹尊名是哪两个字？</p>
+
+      <p class="action">黛玉轻声说了名字。</p>
+
+      <p class="character">宝玉</p>
+      <p class="dialogue">可有表字？</p>
+
+      <p class="character">黛玉</p>
+      <p class="dialogue">无字。</p>
+
+      <p class="continued">(CONTINUED)</p>
+    </section>
+
+    <section class="page screenplay">
+      <p class="page-number">11.</p>
+
+      <p class="scene-heading">INT. 贾母正房 - CONTINUOUS</p>
+
+      <p class="character">宝玉</p>
+      <p class="dialogue">我送妹妹一妙字，莫若颦颦二字极妙。</p>
+
+      <p class="character">探春</p>
+      <p class="dialogue">何出？</p>
+
+      <p class="character">宝玉</p>
+      <p class="dialogue">《古今人物通考》上说，
+西方有石名黛，可代画眉之墨。
+况这林妹妹眉尖若蹙，
+用这两个字，岂不两妙？</p>
+
+      <p class="character">探春</p>
+      <p class="dialogue">只恐又是你的杜撰。</p>
+
+      <p class="character">宝玉</p>
+      <p class="dialogue">除《四书》外，杜撰的太多，
+偏只我是杜撰不成？</p>
+
+      <p class="action">宝玉忽然看向黛玉胸前。</p>
+
+      <p class="character">宝玉 (CONT'D)</p>
+      <p class="dialogue">妹妹可也有玉没有？</p>
+
+      <p class="action">众人一静。黛玉低头，轻轻摇头。</p>
+
+      <p class="character">黛玉</p>
+      <p class="dialogue">我没有那个。想来那玉是一件罕物，
+岂能人人有的。</p>
+
+      <p class="action">宝玉脸色骤变。他扯下胸前美玉，狠命往地上摔。</p>
+
+      <p class="character">宝玉</p>
+      <p class="dialogue">什么罕物！连人之高低不择，
+还说通灵不通灵呢！
+我也不要这劳什子了！</p>
+
+      <p class="action">众人一拥而上拾玉。贾母急忙搂住宝玉。</p>
+
+      <p class="continued">(CONTINUED)</p>
+    </section>
+
+    <section class="page screenplay">
+      <p class="page-number">12.</p>
+
+      <p class="scene-heading">INT. 贾母正房 - CONTINUOUS</p>
+
+      <p class="character">贾母</p>
+      <p class="dialogue">孽障！你生气，要打骂人容易，
+何苦摔那命根子！</p>
+
+      <p class="action">宝玉满脸泪痕，仍挣着看黛玉。</p>
+
+      <p class="character">宝玉</p>
+      <p class="dialogue">家里姐姐妹妹都没有，单我有，
+我说没趣。如今来了这么一个
+神仙似的妹妹也没有，
+可知这不是个好东西。</p>
+
+      <p class="character">贾母</p>
+      <p class="dialogue">你这妹妹原有这个来的。
+因你姑妈去世时舍不得你妹妹，
+遂将她的玉带了去了。
+她只说没有，是不便夸张。
+你还不好生慎重带上？</p>
+
+      <p class="action">贾母从丫鬟手中接过玉，亲自给宝玉戴上。宝玉渐渐安静。</p>
+
+      <p class="transition">CUT TO:</p>
+
+      <p class="scene-heading">INT. 贾母套间暖阁 - 夜</p>
+
+      <p class="action">奶娘来请示黛玉房舍。烛光下，贾母指向碧纱橱。</p>
+
+      <p class="character">贾母</p>
+      <p class="dialogue">今将宝玉挪出来，同我在套间暖阁儿里。
+把你林姑娘暂安置碧纱橱里。
+等过了残冬，春天再另作安置。</p>
+
+      <p class="character">宝玉</p>
+      <p class="dialogue">好祖宗，我就在碧纱橱外的床上
+很妥当，何必又出来闹得
+老祖宗不得安静。</p>
+
+      <p class="character">贾母</p>
+      <p class="dialogue">也罢了。</p>
+
+      <p class="continued">(CONTINUED)</p>
+    </section>
+
+    <section class="page screenplay">
+      <p class="page-number">13.</p>
+
+      <p class="scene-heading">INT. 碧纱橱 - 深夜</p>
+
+      <p class="action">藕合色花帐挂起。锦被缎褥一件件送入。王嬷嬷和雪雁守在黛玉身边。</p>
+
+      <p class="action">贾母身边的二等丫头鹦哥走进来，向黛玉行礼。</p>
+
+      <p class="character">贾母 (O.S.)</p>
+      <p class="dialogue">雪雁年纪小，王嬷嬷又老。
+鹦哥以后也跟着林姑娘。</p>
+
+      <p class="action">黛玉点头。她坐在帐影里，望向碧纱橱外。</p>
+
+      <p class="scene-heading">INT. 碧纱橱外间 - SAME TIME</p>
+
+      <p class="action">宝玉躺在外面大床上。李嬷嬷和袭人低声整理被褥。</p>
+
+      <p class="shot">CLOSE ON - 宝玉胸前的玉</p>
+
+      <p class="action">美玉贴在衣襟上，烛光轻轻一闪。</p>
+
+      <p class="scene-heading">INT. 碧纱橱 - SAME TIME</p>
+
+      <p class="action">黛玉慢慢放下帐帘。她的眼睛仍红着，手指却已经按住帕子，不再让泪落下来。</p>
+
+      <p class="character">黛玉 (V.O.)</p>
+      <p class="dialogue">这里一言一行都有规矩。
+我既来了，便只把心事藏好。</p>
+
+      <p class="action">帐外，荣国府深夜的脚步声、门帘声、远处更鼓声，一层层低下去。</p>
+
+      <p class="transition">FADE OUT.</p>
+    </section>
+  </main>
+</body>
+</html>

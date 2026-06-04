@@ -1,0 +1,4 @@
+interface:
+  display_name: "Script Breakdown"
+  short_description: "Extract scene-level production elements"
+  default_prompt: "Use $script-breakdown to convert this screenplay into a structured scene breakdown."

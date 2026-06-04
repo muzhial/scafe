@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visual Bible Builder"
+  short_description: "Define consistent characters and visuals"
+  default_prompt: "Use $visual-bible-builder to create a character and visual bible for this film project."

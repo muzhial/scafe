@@ -1,0 +1,4 @@
+interface:
+  display_name: "Script Coverage"
+  short_description: "Evaluate scripts with development notes"
+  default_prompt: "Use $script-coverage to evaluate this screenplay and produce coverage plus rewrite notes."

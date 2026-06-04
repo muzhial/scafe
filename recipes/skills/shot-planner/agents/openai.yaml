@@ -1,0 +1,4 @@
+interface:
+  display_name: "Shot Planner"
+  short_description: "Create shot lists for AI video generation"
+  default_prompt: "Use $shot-planner to turn this scene breakdown into a shot list."
